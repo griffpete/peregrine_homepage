@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: #212529; color: #F8F5F0; overflow-x: hidden; }
+  a { color: #FFB703; text-decoration: none; }
+  a:hover { color: #e6a400; }
+  input, textarea { font-family: 'DM Sans', sans-serif; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes cyc { 0%,4% { opacity:0; transform:translateY(10px); } 10%,88% { opacity:1; transform:translateY(0); } 96%,100% { opacity:0; transform:translateY(4px); } }
+  @keyframes cycB { 0%,14% { opacity:0; transform:translateY(10px); } 20%,88% { opacity:1; transform:translateY(0); } 96%,100% { opacity:0; transform:translateY(4px); } }
+  @keyframes cycC { 0%,24% { opacity:0; transform:translateY(10px); } 30%,88% { opacity:1; transform:translateY(0); } 96%,100% { opacity:0; transform:translateY(4px); } }
+  @keyframes cycD { 0%,34% { opacity:0; transform:translateY(10px); } 40%,88% { opacity:1; transform:translateY(0); } 96%,100% { opacity:0; transform:translateY(4px); } }
+  @keyframes tapRing { 0%,55% { opacity:0; transform:scale(.7); } 62% { opacity:.9; transform:scale(1); } 75%,100% { opacity:0; transform:scale(1.5); } }
+  @keyframes dots { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+  @keyframes drawPath { to { stroke-dashoffset:0; } }
+  @media (max-width:680px) { .nav-link { display:none; } }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="background:#212529">
+
+<nav style="position:sticky;top:0;z-index:50;height:64px;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;background:rgba(33,37,41,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)">
+  <span style="font-weight:800;font-size:20px;letter-spacing:-.025em;line-height:1">
+    <span style="color:#F8F5F0">peregrine</span><span style="color:#FFB703">.dev</span>
+  </span>
+  <div style="display:flex;align-items:center;gap:clamp(14px,3vw,32px)">
+    <a href="#why" class="nav-link" style="color:rgba(255,255,255,.6);font-size:14px;font-weight:500">Why Peregrine</a>
+    <a href="#examples" class="nav-link" style="color:rgba(255,255,255,.6);font-size:14px;font-weight:500">Examples</a>
+    <a href="#how" class="nav-link" style="color:rgba(255,255,255,.6);font-size:14px;font-weight:500">How it plugs in</a>
+    <a href="{{ ctaUrl }}" style="background:#FFB703;color:#212529;font-weight:700;font-size:14px;padding:9px 20px">Book a Demo</a>
+  </div>
+</nav>
+
+<section style="padding:clamp(26px,3.5vw,44px) clamp(20px,6vw,80px) clamp(40px,6vw,70px);background:#212529;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle, rgba(255,183,3,.16) 1px, transparent 1px);background-size:48px 48px;opacity:.45"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 40% 45%, transparent 35%, rgba(33,37,41,.95) 100%)"></div>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFB703" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFB703" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#FFB703" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M 160 80 C 400 160, 700 320, 960 540 S 1280 800, 1440 900"
+      fill="none" stroke="url(#sg)" stroke-width="1.5"
+      stroke-dasharray="1600" stroke-dashoffset="1600"
+      style="animation:drawPath 3s ease forwards .4s"/>
+    <path d="M 1300 60 C 1100 180, 900 260, 680 400 S 280 640, 80 900"
+      fill="none" stroke="rgba(91,127,166,.25)" stroke-width="1"
+      stroke-dasharray="1600" stroke-dashoffset="1600"
+      style="animation:drawPath 3.5s ease forwards .9s"/>
+  </svg>
+
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+    <div style="min-width:0;animation:fadeUp .8s ease both .1s">
+      
+      <h1 style="font-size:clamp(34px,5.4vw,66px);font-weight:800;color:#F8F5F0;line-height:1.02;letter-spacing:-.03em;margin-bottom:22px;text-wrap:pretty">
+        We run the messaging.<br>
+        <span style="color:#FFB703">You just watch the sales come in.</span>
+      </h1>
+      <p style="font-size:clamp(16px,1.4vw,20px);color:rgba(255,255,255,.55);line-height:1.65;max-width:540px;margin-bottom:34px">We run the whole messaging side of your business: campaigns that sell, an AI agent that answers the moment your team can't, and everything written back into your CRM. RCS is the channel we accomplish it through.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="{{ ctaUrl }}" style="background:#FFB703;color:#212529;font-weight:700;font-size:16px;padding:16px 36px">Book a Demo</a>
+        <a href="#why" style="color:rgba(255,255,255,.75);font-weight:600;font-size:15px;padding:15px 26px;border:1.5px solid rgba(255,255,255,.2)">See why it works ↓</a>
+      </div>
+    </div>
+
+    <div style="min-width:0;display:flex;justify-content:center;animation:fadeUp .9s ease both .3s">
+      <div style="width:min(330px,100%);border-radius:54px;padding:3px;background:linear-gradient(150deg,#8e8e93,#3a3a3c 30%,#48484a 60%,#8e8e93);box-shadow:0 34px 90px rgba(0,0,0,.6)">
+       <div style="border-radius:51px;background:#e8e8ea;padding:10px 9px 9px;border:1px solid #b9b9bf">
+        <div style="border-radius:42px;background:#e8e8ea;overflow:hidden;font-family:-apple-system,'SF Pro Text','Helvetica Neue',sans-serif">
+        <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:8px 20px 4px;font-size:12px;font-weight:600;color:#000">
+          <span>9:41</span>
+          <span style="position:absolute;left:50%;transform:translateX(-50%);top:6px;width:86px;height:24px;border-radius:14px;background:#000"></span>
+          <span style="display:flex;align-items:center;gap:5px">
+            <span style="display:flex;align-items:flex-end;gap:1.5px;height:9px">
+              <span style="width:3px;height:4px;background:#000;border-radius:1px"></span>
+              <span style="width:3px;height:6px;background:#000;border-radius:1px"></span>
+              <span style="width:3px;height:8px;background:#000;border-radius:1px"></span>
+              <span style="width:3px;height:9px;background:#000;border-radius:1px"></span>
+            </span>
+            <span style="width:20px;height:10px;border:1px solid rgba(0,0,0,.35);border-radius:3px;padding:1.5px;display:block">
+              <span style="display:block;width:70%;height:100%;background:#000;border-radius:1px"></span>
+            </span>
+          </span>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 22px 0 12px; border-bottom: .5px solid rgba(0,0,0,.1); background: #e8e8ea; height: 90px">
+          <div style="width:38px;height:38px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center">A</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#000">Vandelay Industries</div>
+        </div><div style="padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px;min-height:430px">
+          <div style="text-align:center;font-size:10px;color:rgba(60,60,67,.55);letter-spacing:.02em">Today 9:41 AM</div>
+
+          <div style="animation:cyc 11s ease-in-out infinite;background:#dcdce0;border:1px solid rgba(0,0,0,.09);border-radius:18px;overflow:hidden;max-width:92%">
+            <div style="position:relative;height:150px;background:#cfcfd4">
+              <image-slot id="rcs-hero-product" shape="rect" fit="cover" placeholder="Drop a product photo" src="trail_runner.jpg"></image-slot>
+            </div>
+            <div style="padding:11px 13px 13px">
+              <div style="font-size:14px;font-weight:600;color:#1c1c1e;margin-bottom:3px">Your cart is still warm</div>
+              <div style="font-size:12px;color:rgba(60,60,67,.65);line-height:1.45;margin-bottom:12px">Trail Runner GTX, size 10 — free returns until Sunday.</div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div style="position:relative;background:#FFB703;color:#000;font-size:13px;font-weight:600;text-align:center;padding:10px;border-radius:10px">
+                  Complete checkout
+                  <span style="position:absolute;inset:-6px;border:2px solid #FFB703;border-radius:14px;animation:tapRing 11s ease-out infinite .2s"></span>
+                </div>
+                <div style="border:.5px solid rgba(0,0,0,.2);color:#1c1c1e;font-size:13px;font-weight:500;text-align:center;padding:10px;border-radius:10px">Find my size</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="animation:cycB 11s ease-in-out infinite;display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+            <div style="background:#2fb350;border-radius:19px 19px 5px 19px;padding:9px 13px;max-width:80%;font-size:13px;color:#fff;line-height:1.4">
+              Do you have the 11 in stock? Sorry, I know it's late
+            </div>
+            <div style="font-size:9.5px;color:rgba(60,60,67,.55);padding-right:4px">Delivered · 11:48 PM</div>
+          </div>
+
+          <div style="animation:cycC 11s ease-in-out infinite;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+            <div style="background:#d3d3d8;border-radius:19px 19px 19px 5px;padding:9px 13px;max-width:86%;font-size:13px;color:#1c1c1e;line-height:1.4">
+              Yes we do, let's get them ordered!
+            </div>
+          </div>
+
+          <div style="animation:cycD 11s ease-in-out infinite;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+            <div style="position:relative;background:#FFB703;color:#000;font-size:13px;font-weight:600;text-align:center;padding:10px 22px;border-radius:10px">
+              Order now
+              <span style="position:absolute;inset:-6px;border:2px solid #FFB703;border-radius:14px;animation:tapRing 11s ease-out infinite .2s"></span>
+            </div>
+            <div style="font-size:9.5px;color:rgba(60,60,67,.55);letter-spacing:.01em;padding-left:4px">
+              Vandelay Industries will see actions you select
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;padding:8px 0 10px">
+          <span style="width:120px;height:4px;border-radius:999px;background:rgba(0,0,0,.28)"></span>
+        </div>
+        </div>
+       </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;max-width:1240px;margin:clamp(48px,7vw,90px) auto 0;padding-top:36px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:28px">
+    <div>
+      <div style="font-size:44px;font-weight:800;color:#FFB703;letter-spacing:-.03em;line-height:1">24/7</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:6px;line-height:1.5">An AI agent replies after hours, qualifies the lead and books it, so it never sits as a voicemail nobody returns.</div>
+    </div>
+    <div>
+      <div style="font-size:44px;font-weight:800;color:#FFB703;letter-spacing:-.03em;line-height:1">1 tap</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:6px;line-height:1.5">Buy, book or reorder inside the message. No link paste, no landing-page detour.</div>
+    </div>
+    <div>
+      <div style="font-size:44px;font-weight:800;color:#FFB703;letter-spacing:-.03em;line-height:1">Tracked</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:6px;line-height:1.5">Reads, taps and revenue per message, so you see exactly which send earned what.</div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:#1d2125;border-top:1px solid rgba(255,255,255,.06);padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:clamp(30px,4vw,46px)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#FFB703;text-transform:uppercase;margin-bottom:14px">Why Peregrine</div>
+      <h2 style="font-size:clamp(28px,4.2vw,52px);font-weight:800;color:#F8F5F0;line-height:1.06;letter-spacing:-.025em">
+        Your texts, upgraded.
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:clamp(18px,2.5vw,30px);margin-bottom:clamp(26px,3vw,34px)">
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px 20px 24px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+          <span style="width:26px;height:26px;border-radius:50%;background:rgba(224,92,92,.14);border:1px solid rgba(224,92,92,.4);color:#e05c5c;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>
+          <span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e05c5c">Your SMS today</span>
+        </div>
+        <div style="background:#e8e8ea;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:16px">
+          <div style="font-size:11px;color:rgba(60,60,67,.55);margin-bottom:10px">+1 (833) 402-1197</div>
+          <div style="background:#d3d3d8;border-radius:18px 18px 18px 5px;padding:12px 14px;font-size:13px;color:#1c1c1e;line-height:1.5">VANDELAY: Mavic 3 sale! 15% off ends tonight. Shop: hq7.link/2fXk9q Reply STOP to opt out</div>
+          <div style="font-size:10px;color:rgba(60,60,67,.5);margin-top:10px">Delivered · never opened</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,183,3,.06);border:1px solid rgba(255,183,3,.28);border-radius:20px;padding:22px 20px 24px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+          <span style="width:26px;height:26px;border-radius:50%;background:rgba(255,183,3,.16);border:1px solid rgba(255,183,3,.5);color:#FFB703;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+          <span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FFB703">The same send, on RCS</span>
+        </div>
+        <div style="background:#e8e8ea;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <span style="width:22px;height:22px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center">A</span>
+            <span style="font-size:12px;font-weight:600;color:#1c1c1e">Vandelay Industries</span>
+            
+          </div>
+          <div style="background:#dcdce0;border:1px solid rgba(0,0,0,.07);border-radius:16px;overflow:hidden">
+            <div style="position:relative;height:120px;background:#cfcfd4">
+              <image-slot id="rcs-compare-product" shape="rect" fit="cover" placeholder="Drop a product photo" src="drone_image.jpg"></image-slot>
+            </div>
+            <div style="padding:12px">
+              <div style="font-size:13px;font-weight:600;color:#1c1c1e;margin-bottom:10px">DJI Mavic 3 · 15% off tonight</div>
+              <div style="background:#FFB703;color:#000;font-size:12px;font-weight:600;text-align:center;padding:9px;border-radius:9px">Buy in one tap</div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:rgba(60,60,67,.6);margin-top:10px">Read</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(58px,.65fr) minmax(58px,.65fr);background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)">
+        <div style="padding:13px 20px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)">Capability</div>
+        <div style="padding:13px 6px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.4);line-height:1.3">Typical SMS setup</div>
+        <div style="padding:13px 6px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#FFB703;line-height:1.3">Peregrine RCS</div>
+      </div>
+      <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(58px,.65fr) minmax(58px,.65fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.06)">
+          <div style="padding:15px 20px;font-size:clamp(14px,1.4vw,17px);font-weight:600;color:#F8F5F0">{{ m.label }}</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px">
+            <sc-if value="{{ m.smsNo }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size:19px;color:#e05c5c;opacity:.85;line-height:1">✕</span>
+            </sc-if>
+            <sc-if value="{{ m.smsMaybe }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 20px; color: #AEAEAE; line-height: 1">~</span>
+              
+            </sc-if>
+          </div>
+          <div style="text-align:center;font-size:19px;color:#FFB703">✓</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="examples" style="background:#212529;border-top:1px solid rgba(255,255,255,.06);padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:clamp(30px,4vw,46px)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#FFB703;text-transform:uppercase;margin-bottom:14px">What it drives</div>
+      <h2 style="font-size:clamp(28px,4.2vw,52px);font-weight:800;color:#F8F5F0;line-height:1.06;letter-spacing:-.025em">
+        Four messages<br>that make you money.
+      </h2>
+    </div>
+    <div style="position:relative">
+      <div data-rail="examples" style="position:relative;height:470px;overflow:hidden">
+      <div style="{{ c0 }}" onClick="{{ pick0 }}">
+        <div style="position:relative;background:#e8e8ea;padding:20px 18px;min-height:282px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center">A</span>
+            <span style="font-size:11px;font-weight:600;color:#1c1c1e">Vandelay Industries</span>
+            
+          </div>
+          <div style="background:#dcdce0;border:1px solid rgba(0,0,0,.07);border-radius:16px;overflow:hidden">
+            <div style="padding:11px 12px">
+              <div style="font-size:12.5px;font-weight:600;color:#1c1c1e;margin-bottom:3px">Your cart is still warm</div>
+              <div style="font-size:11px;color:rgba(60,60,67,.65);line-height:1.4;margin-bottom:10px">Trail Runner GTX · size 10 · $164</div>
+              <div style="background:#FFB703;color:#000;font-size:12px;font-weight:600;text-align:center;padding:9px;border-radius:9px">Complete checkout</div>
+            </div>
+          </div>
+          <div style="font-size:9px;color:rgba(60,60,67,.5);margin-top:8px">Vandelay Industries will see actions you select</div>
+        </div>
+        <div style="padding:20px 22px 26px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB703;margin-bottom:10px">Abandoned cart</div>
+          <div style="font-size:22px;font-weight:700;color:#F8F5F0;letter-spacing:-.015em;line-height:1.25;margin-bottom:7px">Cart recovered</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.5">Photo, price, buy button — one tap.</div>
+        </div>
+      </div>
+      <div style="{{ c1 }}" onClick="{{ pick1 }}">
+        <div style="position:relative;background:#e8e8ea;padding:20px 18px;min-height:282px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center">A</span>
+            <span style="font-size:11px;font-weight:600;color:#1c1c1e">Vandelay Industries</span>
+            
+          </div>
+          <div style="background:#d3d3d8;border-radius:16px 16px 16px 5px;padding:10px 12px;font-size:12.5px;color:#1c1c1e;line-height:1.4;max-width:92%">
+            Time for your 6-month service. Pick a slot and I'll lock it in.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:10px">
+            <div style="border:1px solid rgba(0,0,0,.2);color:#1c1c1e;font-size:11.5px;font-weight:500;text-align:center;padding:8px;border-radius:999px;background:rgba(255,255,255,.55)">Thu · 2:00 PM</div>
+            <div style="border:1px solid rgba(0,0,0,.2);color:#1c1c1e;font-size:11.5px;font-weight:500;text-align:center;padding:8px;border-radius:999px;background:rgba(255,255,255,.55)">Thu · 4:30 PM</div>
+            <div style="background:#FFB703;color:#000;font-size:11.5px;font-weight:600;text-align:center;padding:8px;border-radius:999px">Fri · 9:15 AM</div>
+          </div>
+        </div>
+        <div style="padding:20px 22px 26px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB703;margin-bottom:10px">Appointments</div>
+          <div style="font-size:22px;font-weight:700;color:#F8F5F0;letter-spacing:-.015em;line-height:1.25;margin-bottom:7px">Slot booked</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.5">Customer picks a time in the thread.</div>
+        </div>
+      </div>
+      <div style="{{ c2 }}" onClick="{{ pick2 }}">
+        <div style="position:relative;background:#e8e8ea;padding:20px 18px;min-height:282px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center">A</span>
+            <span style="font-size:11px;font-weight:600;color:#1c1c1e">Vandelay Industries</span>
+            
+          </div>
+          <div style="display:flex;gap:8px;overflow:hidden">
+            <div style="flex:1;background:#dcdce0;border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:9px">
+              <div style="height:52px;border-radius:9px;background:#cfcfd4;margin-bottom:8px"></div>
+              <div style="font-size:10.5px;font-weight:600;color:#1c1c1e;line-height:1.3">Summit Shell</div>
+              <div style="font-size:10px;color:rgba(60,60,67,.6)">$210</div>
+            </div>
+            <div style="flex:1;background:#dcdce0;border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:9px">
+              <div style="height:52px;border-radius:9px;background:#cfcfd4;margin-bottom:8px"></div>
+              <div style="font-size:10.5px;font-weight:600;color:#1c1c1e;line-height:1.3">Ridge Pack</div>
+              <div style="font-size:10px;color:rgba(60,60,67,.6)">$95</div>
+            </div>
+            <div style="width:22px;background:#dcdce0;border:1px solid rgba(0,0,0,.07);border-radius:14px"></div>
+          </div>
+          <div style="background:#FFB703;color:#000;font-size:12px;font-weight:600;text-align:center;padding:9px;border-radius:9px;margin-top:10px">Shop the drop</div>
+        </div>
+        <div style="padding:20px 22px 26px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB703;margin-bottom:10px">Campaigns</div>
+          <div style="font-size:22px;font-weight:700;color:#F8F5F0;letter-spacing:-.015em;line-height:1.25;margin-bottom:7px">New drop sold out</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.5">Swipeable carousel, straight to checkout.</div>
+        </div>
+      </div>
+      <div style="{{ c3 }}" onClick="{{ pick3 }}">
+        <div style="position:relative;background:#e8e8ea;padding:20px 18px;min-height:282px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#FFB703;color:#000;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center">A</span>
+            <span style="font-size:11px;font-weight:600;color:#1c1c1e">Vandelay Industries</span>
+            
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <div style="background:#2fb350;border-radius:17px 17px 5px 17px;padding:9px 12px;font-size:12px;color:#fff;line-height:1.4;max-width:88%">Are you open tomorrow?</div>
+          </div>
+          <div style="font-size:9px;color:rgba(60,60,67,.5);text-align:right;margin-top:3px">11:48 PM</div>
+          <div style="background:#d3d3d8;border-radius:17px 17px 17px 5px;padding:9px 12px;font-size:12px;color:#1c1c1e;line-height:1.4;max-width:90%;margin-top:8px">
+            We open at 8 AM. Want me to hold the 9:15 fitting for you?
+          </div>
+          <div style="font-size:9px;color:rgba(60,60,67,.5);margin-top:4px">Replied in 4 seconds</div>
+        </div>
+        <div style="padding:20px 22px 26px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB703;margin-bottom:10px">After hours</div>
+          <div style="font-size:22px;font-weight:700;color:#F8F5F0;letter-spacing:-.015em;line-height:1.25;margin-bottom:7px">Lead saved at 11pm</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.5">AI answers, qualifies, books the call.</div>
+        </div>
+      </div>
+    </div>
+      <div style="position:relative;z-index:4;display:flex;gap:10px;justify-content:center;margin-top:22px">
+        <button type="button" onClick="{{ prev }}" aria-label="Previous" style="width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.2);color:#F8F5F0;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">←</button>
+        <button type="button" onClick="{{ next }}" aria-label="Next" style="width:44px;height:44px;border-radius:50%;background:#FFB703;border:none;color:#000;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">→</button>
+      </div>
+    </div>
+  </div>
+</section><section id="how" style="background:#1d2125;border-top:1px solid rgba(255,255,255,.06);padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:clamp(30px,4vw,46px)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#FFB703;text-transform:uppercase;margin-bottom:14px">How it plugs in</div>
+      <h2 style="font-size:clamp(28px,4.2vw,52px);font-weight:800;color:#F8F5F0;line-height:1.06;letter-spacing:-.025em">
+        Your stack in.<br>Your customers out.
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,22px);align-items:stretch">
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px 22px">
+        <div style="font-size:11px;font-family:monospace;letter-spacing:.14em;color:rgba(255,255,255,.35);margin-bottom:18px">YOUR STACK</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ stack }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px">
+              <span style="width:8px;height:8px;border-radius:2px;background:#FFB703;flex-shrink:0"></span>
+              <span style="font-size:15px;font-weight:600;color:#F8F5F0">{{ s }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,183,3,.07);border:1px solid rgba(255,183,3,.3);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center">
+        <div style="font-size:11px;font-family:monospace;letter-spacing:.14em;color:#FFB703">PEREGRINE</div>
+        <div style="font-size:clamp(20px,2.2vw,26px);font-weight:800;color:#F8F5F0;letter-spacing:-.02em;line-height:1.15">We wire it, run it and build what you need</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <span style="background:rgba(0,0,0,.25);border:1px solid rgba(255,183,3,.35);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;color:#FFB703">Two-way CRM sync</span>
+          <span style="background:rgba(0,0,0,.25);border:1px solid rgba(255,183,3,.35);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;color:#FFB703">Campaigns run for you</span>
+          <span style="background:rgba(0,0,0,.25);border:1px solid rgba(255,183,3,.35);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;color:#FFB703">Custom builds with your team</span>
+        </div>
+        <sc-if value="{{ showFallbackRow }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.5">No RCS on their device? The same send falls back to SMS automatically.</div>
+        </sc-if>
+      </div>
+
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px 22px">
+        <div style="font-size:11px;font-family:monospace;letter-spacing:.14em;color:rgba(255,255,255,.35);margin-bottom:18px">YOUR CUSTOMER</div>
+        <div style="background:#e8e8ea;border:2px solid #b9b9bf;border-radius:24px;padding:12px 10px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:center"><span style="width:52px;height:14px;border-radius:9px;background:#cfcfd4"></span></div>
+          <div style="background:#d3d3d8;border-radius:16px 16px 16px 5px;padding:10px 12px;font-size:12px;color:#1c1c1e;line-height:1.4">Your table is confirmed for 7:30 — tap to add it to your calendar.</div>
+          <div style="background:#FFB703;color:#000;border-radius:9px;text-align:center;font-size:12px;font-weight:600;padding:9px">Add to calendar</div>
+          <div style="display:flex;justify-content:flex-end">
+            <div style="background:#2fb350;border-radius:16px 16px 5px 16px;padding:9px 12px;font-size:12px;color:#fff">Done, thanks!</div>
+          </div>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,.45);line-height:1.5;margin-top:16px">Answered, booked and logged back to the record — without your team touching it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="background:#212529;border-top:1px solid rgba(255,255,255,.06);padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(36px,5vw,72px);align-items:start">
+    <div style="min-width:0">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#FFB703;text-transform:uppercase;margin-bottom:18px">Book a demo</div>
+      <h2 style="font-size:clamp(26px,3.5vw,46px);font-weight:800;color:#F8F5F0;line-height:1.1;letter-spacing:-.025em;margin-bottom:20px">
+        See this running at your company.
+      </h2>
+      <p style="font-size:15px;color:rgba(255,255,255,.48);line-height:1.7;margin-bottom:34px">Tell us one campaign you run today and what happens when a customer texts at 9pm. On the call you'll see RCS built in your brand, the campaign on your phone and the AI agent answering as you.</p>
+      <div style="display:flex;flex-direction:column;gap:15px">
+        <sc-for list="{{ demoPoints }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <span style="width:6px;height:6px;border-radius:50%;background:#FFB703;margin-top:7px;flex-shrink:0"></span>
+            <span style="font-size:15px;color:rgba(255,255,255,.62);line-height:1.5">{{ p }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:clamp(26px,3vw,42px)">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:44px 0">
+          <div style="font-size:24px;font-weight:700;color:#F8F5F0;margin-bottom:12px">You're booked in.</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.6">We'll confirm a time within one business day and bring a live RCS mock of your campaign.</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:19px">
+          <div style="font-size:19px;font-weight:700;color:#F8F5F0">Book your RCS demo</div>
+          <input type="hidden" name="_subject" value="New demo request — peregrine.dev">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px">Your Name</label>
+            <input type="text" name="name" placeholder="Cosmo Kramer" required="" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#F8F5F0;font-size:14px;outline:none">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px">Work Email</label>
+            <input type="email" name="email" placeholder="kramer@gmail.com" required="" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#F8F5F0;font-size:14px;outline:none">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px">Company</label>
+            <input type="text" name="company" placeholder="Kramerica Industries" required="" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#F8F5F0;font-size:14px;outline:none">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px">Campaign you'd like to see in RCS</label>
+            <textarea rows="3" name="message" placeholder="e.g. We send 40k abandoned-cart texts a month and about 2% convert." required="" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#F8F5F0;font-size:14px;outline:none;resize:vertical"></textarea>
+          </div>
+          <div id="demo-form-error" style="display:none;font-size:13px;color:#ff8080;text-align:center">Something went wrong sending that — please try again or email us directly.</div>
+          <button type="submit" style="width:100%;background:#FFB703;color:#212529;border:none;font-weight:700;font-size:15px;padding:15px;cursor:pointer;font-family:'DM Sans',sans-serif">Book My Demo →</button>
+          <div style="font-size:12px;color:rgba(255,255,255,.25);text-align:center">30 minutes. We bring the mock-up.</div>
+        </form>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#191C1F;padding:34px clamp(20px,6vw,80px);border-top:1px solid rgba(255,255,255,.06)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+    <span style="font-weight:800;font-size:18px;letter-spacing:-.025em">
+      <span style="color:#F8F5F0">peregrine</span><span style="color:#FFB703">.dev</span>
+    </span>
+    <div style="font-size:13px;color:rgba(255,255,255,.28)">St. George, Utah · Remote Worldwide</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.28)">© 2026 peregrine.dev</div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;ctaUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#demo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Call to action&quot;},&quot;showFallbackRow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
+class Component extends DCLogic {
+  state = { sent: false, active: 0 };
+  cardStyle(idx) {
+    const n = 4;
+    let d = ((idx - this.state.active) % n + n) % n;
+    if (d > n / 2) d -= n;
+    const off = d * 300, hidden = Math.abs(d) > 1;
+    return {
+      position: 'absolute', top: 0, left: '50%',
+      width: 'min(360px,84vw)',
+      background: '#212529',
+      border: '1px solid rgba(255,255,255,' + (d === 0 ? '.14' : '.08') + ')',
+      borderRadius: 22, overflow: 'hidden',
+      display: 'flex', flexDirection: 'column',
+      transform: 'translateX(calc(-50% + ' + off + 'px)) scale(' + (d === 0 ? 1 : .84) + ')',
+      transformOrigin: 'center top',
+      opacity: hidden ? 0 : (d === 0 ? 1 : .45),
+      filter: d === 0 ? 'none' : 'saturate(.7)',
+      boxShadow: d === 0 ? '0 26px 60px rgba(0,0,0,.45)' : 'none',
+      zIndex: d === 0 ? 3 : 1,
+      pointerEvents: hidden ? 'none' : 'auto',
+      cursor: d === 0 ? 'default' : 'pointer',
+      transition: 'transform .6s cubic-bezier(.22,.61,.36,1), opacity .45s ease, filter .45s ease, box-shadow .45s ease'
+    };
+  }
+  step(dir) { this.setState(s => ({ active: (s.active + dir + 4) % 4 })); }
+  renderVals() {
+    return {
+      prev: () => this.step(-1),
+      next: () => this.step(1),
+      c0: this.cardStyle(0), c1: this.cardStyle(1), c2: this.cardStyle(2), c3: this.cardStyle(3),
+      pick0: () => this.setState({ active: 0 }),
+      pick1: () => this.setState({ active: 1 }),
+      pick2: () => this.setState({ active: 2 }),
+      pick3: () => this.setState({ active: 3 }),
+      ctaUrl: this.props.ctaUrl ?? '#demo',
+      showFallbackRow: this.props.showFallbackRow ?? true,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const errorEl = document.getElementById('demo-form-error');
+        if (errorEl) errorEl.style.display = 'none';
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeknwgo';
+        fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        }).then((res) => {
+          if (res.ok) this.setState({ sent: true });
+          else if (errorEl) errorEl.style.display = 'block';
+        }).catch(() => { if (errorEl) errorEl.style.display = 'block'; });
+      },
+      matrix: [
+        { label: 'Your verified brand, logo and colors', smsNo: true },
+        { label: 'Photos, carousels and video', smsNo: true },
+        { label: 'Buy / book / call buttons in-thread', smsNo: true },
+        { label: 'AI replies 24/7', smsMaybe: true, smsNote: 'possible, rarely set up' },
+        { label: 'Read receipts and per-tap tracking', smsNo: true },
+        { label: 'Writes back to your systems', smsMaybe: true, smsNote: 'usually one-way' }
+      ],
+      stack: ['CRM — HubSpot, Salesforce, GoHighLevel, Zoho', 'Store — Shopify, your POS', 'Calendar and booking', 'Support inbox'],
+      benefits: [
+        { num: '01', title: 'No lead goes unanswered', body: 'An AI agent picks up the moment your team cannot — after hours, weekends, mid-rush. It answers real questions, qualifies the lead and hands off a warm conversation instead of a voicemail.' },
+        { num: '02', title: 'Campaigns we actually run', body: 'Promos, abandoned carts, reorders, win-backs, seasonal pushes. We write them, design them, schedule them and report on what each one earned.' },
+        { num: '03', title: 'Booked appointments, not phone tag', body: 'Customers pick a time inside the message. It writes to your calendar, sends the reminder, and cuts the no-shows that quietly cost you the most.' },
+        { num: '04', title: 'Your CRM stays the source of truth', body: 'Two-way sync with HubSpot, Salesforce, GoHighLevel, Shopify and the rest. Every thread, tap and booking lands on the customer record — no exports, no copy-paste.' },
+        { num: '05', title: 'Customers who feel looked after', body: 'Order updates, service reminders, review requests and a reply in seconds. The same channel that sells is the one that keeps people happy after the sale.' },
+        { num: '06', title: 'Revenue you can trace', body: 'We report reads, taps and closed revenue per campaign and per agent, so you know which message paid and which one to kill.' }
+      ],
+      steps: [
+        { num: 'Step 01', title: 'We audit the leaks', body: 'Where leads go cold, which messages nobody answers, how long a customer waits at 7pm. We price the gap before we build anything.' },
+        { num: 'Step 02', title: 'Connect your stack', body: 'CRM, calendar, store and support desk wired to one verified messaging number, with your brand approved by the carriers.' },
+        { num: 'Step 03', title: 'Launch campaigns and the AI agent', body: 'Your first campaigns go out and the after-hours agent goes live, trained on your services, pricing and tone, escalating to a human when it should.' },
+        { num: 'Step 04', title: 'Run and improve it monthly', body: 'We keep sending, keep tuning the agent and report revenue per campaign. You approve the plan; we do the work.' }
+      ],
+      demoPoints: [
+        'One of your live campaigns rebuilt and sent to your phone on the call',
+        'Your after-hours AI agent answering a real customer question',
+        'Exactly what connects to your CRM, calendar and store',
+        'What the missed-lead gap is costing you today — no obligation'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
