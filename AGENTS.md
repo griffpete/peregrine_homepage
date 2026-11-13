@@ -6,6 +6,6 @@ The current public homepage is a simple, single-page business card for Peregrine
 
 The current page uses direct email and telephone links. The archived RCS page uses Formspree endpoint `xdeknwgo`, whose receiving inbox has not been verified. Only add a contact form when its delivery to griffin@peregrine.dev is confirmed.
 
-The homepage opens with a short "Would you rather…" intro (make more money, stress less, have more time, predict the future). After a pick it says "Oh wait. At Peregrine Development, you can do all four.", lights up all four, then fades to the business card. A skip link is always available, and visitors without JavaScript see the card directly.
+The homepage opens with a short "Would you rather…" intro (make more money, stress less, have more time, predict the future). After a pick it says "Oh wait. At Peregrine Development, you can do all four.", lights up all four, then fades to the business card. A skip link is available until an option is picked; after that the animation plays through. Visitors without JavaScript see the card directly.
 
 The homepage background is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
