@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/work", "destination": "/projects", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/onyx", "destination": "/onyx/index.html" },
     { "source": "/onyx/((?!.*\\.).*)", "destination": "/onyx/index.html" }

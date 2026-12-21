@@ -8,10 +8,12 @@ The bottom of the homepage has a contact form (`#contact`, script in `contact.js
 
 The homepage opens straight to the business card. The earlier "Would you rather…" intro is kept in `archive/2026-12-21-would-you-rather-intro/` in case the owner wants it back.
 
-`/work` (`work/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission. The bracketed entries are placeholders to replace with real client details.
+`/projects` (`projects/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission. The bracketed entries are placeholders to replace with real client details.
 
 `/about` (`about/index.html`) is the About Me page, with the owner's photo at `assets/griffin.jpg`.
 
-The background of the homepage and `/work` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
+The background of the homepage and `/projects` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
 
 A falcon dive page transition was live briefly on 2026-12-21. The owner found it distracting, so it was removed and its files kept in `archive/2026-12-21-falcon-dive/`. Do not add page transitions back unless asked.
+
+The falcon logo (`assets/falcon.webp`, cut from `assets/Concept.png`) sits beside the homepage headline. A small version (`assets/falcon-mark.webp`) is in the header of every page, and it is the phone home screen icon.

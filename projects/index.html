@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#212529">
-  <title>Work — Peregrine</title>
+  <title>Projects — Peregrine</title>
   <meta name="description" content="Companies Peregrine has worked with, what we built for them, and what they had to say.">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,9 @@
 
     .page { position: relative; width: min(100% - 64px, 1200px); margin: 0 auto; }
     header { display: flex; align-items: center; justify-content: space-between; padding: 36px 0; }
-    .wordmark { font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+    .wordmark { display: flex; align-items: center; font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+    .wordmark img { width: auto; height: 46px; margin: -8px 12px -8px 0; }
+    .wordmark b { font-weight: inherit; }
     .wordmark span { color: var(--accent); }
     nav { display: flex; align-items: center; gap: 28px; }
     .nav-link { color: var(--muted); font-size: 15px; font-weight: 600; transition: color .2s; }
@@ -52,7 +54,7 @@
     @media (max-width: 640px) {
       .page { width: calc(100% - 40px); }
       header { padding: 24px 0; }
-      nav { gap: 16px; }
+      nav { gap: 14px; }
       .nav-link { font-size: 14px; white-space: nowrap; }
       .nav-cta { padding: 10px 12px; font-size: 14px; }
       .wordmark { font-size: 20px; }
@@ -60,8 +62,8 @@
       .client { grid-template-columns: 1fr; padding: 32px 0; }
     }
     @media (max-width: 420px) {
-      .wordmark span { display: none; }
-      nav { gap: 13px; }
+      .wordmark b { display: none; }
+      .wordmark img { margin-right: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -72,9 +74,9 @@
   <canvas id="tiles" aria-hidden="true"></canvas>
   <div class="page">
     <header>
-      <a class="wordmark" href="/" aria-label="Peregrine home">peregrine<span>.dev</span></a>
+      <a class="wordmark" href="/" aria-label="Peregrine home"><img src="/assets/falcon-mark.webp" width="101" height="176" alt=""><b>peregrine<span>.dev</span></b></a>
       <nav aria-label="Main">
-        <a class="nav-link" href="/work" aria-current="page">Work</a>
+        <a class="nav-link" href="/projects" aria-current="page">Projects</a>
         <a class="nav-link" href="/about">About Me</a>
         <a class="nav-cta" href="/#contact">Contact Me</a>
       </nav>
