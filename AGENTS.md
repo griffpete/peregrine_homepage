@@ -10,4 +10,6 @@ The homepage opens straight to the business card. The earlier "Would you ratherâ
 
 `/work` (`work/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission, and never publish the bracketed placeholders.
 
+`/about` (`about/index.html`) is the About Me page, with the owner's photo at `assets/griffin.jpg`.
+
 The background of the homepage and `/work` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.

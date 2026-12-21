@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#212529">
+  <title>About Griffin — Peregrine</title>
+  <meta name="description" content="Griffin is a forward deployed engineer in St. George, Utah, who fixes the systems behind sales, service and billing for growing businesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --paper: #212529; --ink: #F8F5F0; --muted: rgba(248,245,240,.62); --line: rgba(255,255,255,.12); --accent: #FFB703; --accent-hover: #ffc533; --on-accent: #1a1d21; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .page { width: min(100% - 64px, 1200px); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 36px 0; }
+    .wordmark { font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+    .wordmark span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 28px; }
+    .nav-link { color: var(--muted); font-size: 15px; font-weight: 600; transition: color .2s; }
+    .nav-link:hover, .nav-link[aria-current] { color: var(--accent); }
+    .nav-cta { padding: 11px 18px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    main { padding: 40px 0 96px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+    .photo { position: relative; margin: 0; }
+    .photo img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 1244; object-fit: cover; }
+    .photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); z-index: -1; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(42px, 6vw, 72px); line-height: 1.03; font-weight: 800; letter-spacing: -.035em; }
+    h1 span { color: var(--accent); }
+    h2 { margin: 0 0 22px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+    .bio p:not(.eyebrow) { max-width: 620px; margin: 22px 0 0; color: var(--muted); font-size: 18px; line-height: 1.65; text-wrap: pretty; }
+    .bio p strong { color: var(--ink); font-weight: 600; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; font-size: 16px; font-weight: 600; border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { border-color: rgba(255,255,255,.22); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+
+    .section { margin-top: 112px; padding-top: 48px; border-top: 1px solid var(--line); }
+    .built { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .built li { padding: 24px 26px; border: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+    .built li strong { display: block; margin-bottom: 6px; font-weight: 700; }
+    .built li span { color: var(--muted); font-size: 15px; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .principles h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+    .principles p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 56px; }
+      .photo { max-width: 420px; }
+      .principles { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .page { width: calc(100% - 40px); }
+      header { padding: 24px 0; }
+      nav { gap: 16px; }
+      .nav-link { font-size: 14px; white-space: nowrap; }
+      .nav-cta { padding: 10px 12px; font-size: 14px; }
+      .wordmark { font-size: 20px; }
+      main { padding: 16px 0 72px; }
+      .photo { margin-right: 18px; }
+      .bio p:not(.eyebrow) { font-size: 16px; }
+      .built { grid-template-columns: 1fr; }
+      .section { margin-top: 80px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+    }
+    @media (max-width: 420px) {
+      .wordmark span { display: none; }
+      nav { gap: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="wordmark" href="/" aria-label="Peregrine home">peregrine<span>.dev</span></a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="/work">Work</a>
+        <a class="nav-link" href="/about" aria-current="page">About Me</a>
+        <a class="nav-cta" href="/#contact">Contact Me</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <figure class="photo">
+          <img src="/assets/griffin.jpg" width="900" height="1244" alt="Griffin smiling, seated on a leather couch">
+        </figure>
+        <div class="bio">
+          <p class="eyebrow">About</p>
+          <h1>Hi, I’m <span>Griffin.</span></h1>
+          <p>I’m a forward deployed engineer based in St. George, Utah. In plain terms: I sit down with a business, learn how the work actually moves (calls, quotes, jobs, invoices), and then build whatever makes it move faster.</p>
+          <p>Most of what I fix is the unglamorous stuff that quietly costs money: <strong>messy CRMs, duplicate records, disconnected phone and help desk systems, quotes nobody follows up on, and reports nobody trusts.</strong></p>
+          <p>I work directly with owners and operators, usually one focused project at a time, and I stick around until it works the way your team does.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:griffin@peregrine.dev">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="m2 3.5 6 5 6-5"/></svg>
+              griffin@peregrine.dev
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/griff-codes/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 5.6H1.2V15h2.4zM2.4 1A1.4 1.4 0 1 0 2.4 3.8 1.4 1.4 0 0 0 2.4 1zM15 9.6c0-2.5-1.4-4.2-3.6-4.2-1.2 0-2 .6-2.4 1.2V5.6H6.6V15H9v-5c0-1.3.6-2 1.6-2s1.6.7 1.6 2v5H15z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="built-h">
+        <h2 id="built-h">Things I’ve built</h2>
+        <ul class="built">
+          <li><strong>A full customer-system migration</strong><span>Moved a growing company’s CRM, help desk, phones and knowledge base onto one platform, and cleaned up the data along the way.</span></li>
+          <li><strong>Data health and dedupe dashboards</strong><span>Found and merged duplicate records so the team could finally trust its own numbers.</span></li>
+          <li><strong>Quoting software for a trade</strong><span>Prices jobs across manufacturers’ price books, shows good, better and best options, and sends the estimate to accounting.</span></li>
+          <li><strong>Calls that log themselves</strong><span>Connected the phone system to the CRM so every call becomes a searchable, categorized ticket.</span></li>
+          <li><strong>Messaging compliance checks</strong><span>Reviews outbound text campaigns against carrier rules before they’re sent.</span></li>
+          <li><strong>Websites for local trades</strong><span>Fast, simple sites that turn visitors into phone calls.</span></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="how-h">
+        <h2 id="how-h">How I work</h2>
+        <div class="principles">
+          <div>
+            <h3>Straight answers</h3>
+            <p>If a project isn’t worth your money, I’ll tell you before you spend it.</p>
+          </div>
+          <div>
+            <h3>Small, scoped projects</h3>
+            <p>A clear problem, a fixed scope and a finish line. No open-ended retainers to get started.</p>
+          </div>
+          <div>
+            <h3>You own it</h3>
+            <p>Every report, automation and line of code stays with you. Confidentiality is standard.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
