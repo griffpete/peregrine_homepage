@@ -16,4 +16,4 @@ The background of the homepage and `/projects` (`tiles.js`) is a canvas animatio
 
 A falcon dive page transition was live briefly on 2026-12-21. The owner found it distracting, so it was removed and its files kept in `archive/2026-12-21-falcon-dive/`. Do not add page transitions back unless asked.
 
-The falcon logo (`assets/falcon.webp`, cut from `assets/Concept.png`) sits beside the homepage headline. A small version (`assets/falcon-mark.webp`) is in the header of every page, and it is the phone home screen icon.
+The falcon logo was tried in the header and beside the homepage headline on 2026-12-21. The owner had it removed, so that version is kept in `archive/2026-12-21-falcon-logo/`. Do not add it back unless asked.
