@@ -14,4 +14,4 @@ The homepage opens straight to the business card. The earlier "Would you ratherâ
 
 The background of the homepage and `/work` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
 
-Page changes and the first visit in a tab play a falcon dive (`dive.js`, `dive.css`, `assets/falcon.webp`, cut from `assets/Concept.png`). The falcon dives from top to bottom, its amber trail covers the screen, and the trail wears off to show the new page. New pages need both files in the `<head>`. Links within the same page, back and forward, and visitors with reduced motion skip it.
+A falcon dive page transition was live briefly on 2026-12-21. The owner found it distracting, so it was removed and its files kept in `archive/2026-12-21-falcon-dive/`. Do not add page transitions back unless asked.
