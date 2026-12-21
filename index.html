@@ -57,6 +57,19 @@
     .services li { padding: 9px 16px; border: 1px solid var(--line); background: rgba(33,37,41,.75); font-size: 14px; line-height: 1.3; transition: border-color .2s, color .2s; }
     .services li:hover { border-color: rgba(255,183,3,.5); color: var(--accent); }
 
+    .words { max-width: 960px; margin: 0 auto; padding: 72px 0; }
+    .words-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .words h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+    .words-top a { color: var(--accent); font-size: 15px; font-weight: 600; }
+    .words-top a:hover { text-decoration: underline; }
+    .quotes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; margin: 40px 0 0; padding: 0; }
+    .quotes li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .quotes li:only-child { grid-column: 1 / -1; }
+    .quotes blockquote { margin: 0; font-size: 22px; line-height: 1.45; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+    .quotes li:only-child blockquote { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.3; font-weight: 600; letter-spacing: -.025em; }
+    .who { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .who strong { display: block; color: var(--ink); font-size: 16px; font-weight: 700; }
+
     .contact { max-width: 680px; margin: 0 auto; padding: 80px 0 120px; }
     .contact h2 { margin: 0; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; }
     .contact-lead { margin: 16px 0 36px; color: var(--muted); font-size: 18px; line-height: 1.6; }
@@ -83,6 +96,8 @@
       .nav-cta { padding: 10px 12px; font-size: 14px; }
       .wordmark { font-size: 20px; }
       .hero { min-height: 0; padding: 32px 0 56px; }
+      .words { padding: 48px 0; }
+      .quotes { grid-template-columns: 1fr; gap: 40px; }
       .contact { padding: 56px 0 72px; }
       .fields { grid-template-columns: 1fr; }
       .intro { font-size: 16px; }
@@ -152,6 +167,19 @@
             </ul>
           </section>
         </div>
+      </section>
+
+      <section class="words avoid" aria-labelledby="words-heading">
+        <div class="words-top">
+          <h2 id="words-heading">In their words</h2>
+          <a href="/projects">See the projects</a>
+        </div>
+        <ul class="quotes">
+          <li>
+            <blockquote>“Bringing Griffin on was like adding 3 engineers overnight. I can put him with any client and know he’ll deliver. If you get the chance to work with him, take it.”</blockquote>
+            <p class="who"><strong>Peter Fuller</strong>Owner &amp; CEO, The Workflow Academy</p>
+          </li>
+        </ul>
       </section>
 
       <section class="contact avoid" id="contact" aria-labelledby="contact-heading">
