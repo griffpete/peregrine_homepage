@@ -4,8 +4,10 @@ Before replacing or substantially reworking a website version, preserve it in a 
 
 The current public homepage is a simple, single-page business card for Peregrine, a revenue operations consulting agency. Services: CRM work, data analytics, marketing, sales, custom software, and agentic workflows. Contact: griffin@peregrine.dev, 435-922-5385, and LinkedIn (https://www.linkedin.com/in/griff-codes/). RCS is no longer the homepage focus.
 
-The current page uses direct email and telephone links. The archived RCS page uses Formspree endpoint `xdeknwgo`, whose receiving inbox has not been verified. Only add a contact form when its delivery to griffin@peregrine.dev is confirmed.
+The bottom of the homepage has a contact form (`#contact`, script in `contact.js`), which the "Contact Me" button in the header links to. It posts to Formspree endpoint `xdeknwgo`. Do not publish the form until a test submission is confirmed to reach griffin@peregrine.dev.
 
-The homepage opens with a short "Would you rather…" intro (make more money, stress less, have more time, predict the future). After a pick it says "Oh wait. With Peregrine, you can do all four.", lights up all four, then fades to the business card. A skip link is available until an option is picked; after that the animation plays through. Visitors without JavaScript see the card directly.
+The homepage opens straight to the business card. The earlier "Would you rather…" intro is kept in `archive/2026-12-21-would-you-rather-intro/` in case the owner wants it back.
 
-The homepage background is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
+`/work` (`work/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission, and never publish the bracketed placeholders.
+
+The background of the homepage and `/work` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
