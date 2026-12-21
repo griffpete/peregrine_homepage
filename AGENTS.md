@@ -8,7 +8,7 @@ The bottom of the homepage has a contact form (`#contact`, script in `contact.js
 
 The homepage opens straight to the business card. The earlier "Would you rather…" intro is kept in `archive/2026-12-21-would-you-rather-intro/` in case the owner wants it back.
 
-`/projects` (`projects/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission. The bracketed entries are placeholders to replace with real client details.
+`/projects` (`projects/index.html`) lists clients: company name, type of work, what was built, and a quote. Name a client only after they have given permission. Only publish quotes the client actually gave, as a `blockquote` with a `footer` after the tags; entries without a quote simply leave it out. Client logos are in `assets/clients/`.
 
 `/about` (`about/index.html`) is the About Me page, with the owner's photo at `assets/griffin.jpg`.
 
