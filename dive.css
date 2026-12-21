@@ -1,0 +1,6 @@
+html.dive-dark::before, html.dive-amber::before { content: ""; position: fixed; inset: 0; z-index: 999; background: #212529; }
+html.dive-amber::before { background: #FFB703; }
+.dive { position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
+.dive-body { position: absolute; top: 0; left: 0; will-change: transform; }
+.dive-body svg { display: block; }
+.dive-falcon { position: absolute; left: 50%; transform: translateX(-50%); }

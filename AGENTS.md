@@ -13,3 +13,5 @@ The homepage opens straight to the business card. The earlier "Would you ratherâ
 `/about` (`about/index.html`) is the About Me page, with the owner's photo at `assets/griffin.jpg`.
 
 The background of the homepage and `/work` (`tiles.js`) is a canvas animation of outlined grid tiles in two corners, inspired by Render's sign-in page. It respects `prefers-reduced-motion` and stays out from behind the main text.
+
+Page changes and the first visit in a tab play a falcon dive (`dive.js`, `dive.css`, `assets/falcon.webp`, cut from `assets/Concept.png`). The falcon dives from top to bottom, its amber trail covers the screen, and the trail wears off to show the new page. New pages need both files in the `<head>`. Links within the same page, back and forward, and visitors with reduced motion skip it.
