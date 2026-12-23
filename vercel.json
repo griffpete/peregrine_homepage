@@ -1,7 +1,5 @@
 {
   "redirects": [
-    { "source": "/work", "destination": "/projects", "permanent": false },
-    { "source": "/onyx", "destination": "https://onyx-hvac.vercel.app/onyx", "permanent": false },
-    { "source": "/onyx/:path*", "destination": "https://onyx-hvac.vercel.app/onyx/:path*", "permanent": false }
+    { "source": "/work", "destination": "/projects", "permanent": false }
   ]
 }
