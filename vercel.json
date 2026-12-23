@@ -1,15 +1,7 @@
 {
   "redirects": [
-    { "source": "/work", "destination": "/projects", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/onyx", "destination": "/onyx/index.html" },
-    { "source": "/onyx/((?!.*\\.).*)", "destination": "/onyx/index.html" }
-  ],
-  "headers": [
-    {
-      "source": "/onyx/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    }
+    { "source": "/work", "destination": "/projects", "permanent": false },
+    { "source": "/onyx", "destination": "https://onyx-hvac.vercel.app/onyx", "permanent": false },
+    { "source": "/onyx/:path*", "destination": "https://onyx-hvac.vercel.app/onyx/:path*", "permanent": false }
   ]
 }
